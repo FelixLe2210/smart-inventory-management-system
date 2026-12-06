@@ -45,6 +45,8 @@ ENV/
 .env.*
 *.log
 .postman/
+.review/
+.demo-backups/
 
 # AI data 
 data/raw/

@@ -1,0 +1,25 @@
+{
+  "name": "Smart Inventory — demo hội đồng",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {}
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb",
+    "storage": "32gb"
+  },
+  "forwardPorts": [8081],
+  "portsAttributes": {
+    "8081": {
+      "label": "Smart Inventory Demo",
+      "onAutoForward": "notify",
+      "protocol": "http"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "postCreateCommand": "echo 'Chay: bash deploy/codespaces-demo.sh — Huong dan: docs/DEPLOY_CODESPACES.md'",
+  "postStartCommand": "bash deploy/codespaces-demo.sh resume"
+}

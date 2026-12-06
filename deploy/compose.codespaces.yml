@@ -1,0 +1,78 @@
+# Chỉ dùng cho demo, ghép SAU docker-compose.yml bằng script codespaces-demo.sh.
+x-demo-logging: &demo-logging
+  driver: json-file
+  options:
+    max-size: "5m"
+    max-file: "2"
+
+services:
+  mssql:
+    ports: !reset []
+    environment:
+      MSSQL_PID: Developer
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    restart: unless-stopped
+    logging: *demo-logging
+
+  backend:
+    ports: !reset []
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      APP_CORS_ALLOWED_ORIGINS: ${DEMO_ORIGIN:?Run bash deploy/codespaces-demo.sh}
+      APP_DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:?Missing demo admin password}
+      APP_DEMO_MANAGER_PASSWORD: ${DEMO_MANAGER_PASSWORD:?Missing demo manager password}
+      APP_DEMO_STAFF_PASSWORD: ${DEMO_STAFF_PASSWORD:?Missing demo staff password}
+      AUTH_REGISTRATION_ENABLED: "false"
+      AUTH_PHONE_ENABLED: "false"
+      AUTH_PHONE_DEV_MODE: "false"
+      JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=65.0"
+      LOGGING_LEVEL_ORG_HIBERNATE_SQL: WARN
+      LOGGING_LEVEL_ORG_FLYWAYDB: INFO
+    mem_limit: 1536m
+    restart: unless-stopped
+    logging: *demo-logging
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          timeout 5 bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080;
+          printf "GET /api/health HTTP/1.0\r\nHost: localhost\r\n\r\n" >&3;
+          head -n 1 <&3 | grep -q "200"'
+      interval: 15s
+      timeout: 6s
+      retries: 12
+      start_period: 90s
+    depends_on:
+      ai-service:
+        condition: service_healthy
+
+  ai-service:
+    restart: unless-stopped
+    logging: *demo-logging
+    environment:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    volumes:
+      - ./deploy:/opt/demo:ro
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json,urllib.request,sys; data=json.load(urllib.request.urlopen('http://localhost:8000/api/health',timeout=4)); sys.exit(0 if data.get('data',{}).get('model_loaded') else 1)"
+
+  frontend:
+    ports: !override
+      - "8081:80"
+    restart: unless-stopped
+    logging: *demo-logging
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 10s

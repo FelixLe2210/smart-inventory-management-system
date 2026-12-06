@@ -23,6 +23,20 @@ Hệ thống quản lý kho thông minh: theo dõi tồn kho theo thời gian th
 
 Kết quả đánh giá mô hình trên dữ liệu công khai: `docs/ai/MODEL_EVALUATION_KAGGLE.md`.
 
+## Demo miễn phí trên GitHub Codespaces
+
+Mở repo trên GitHub → **Code → Codespaces → New with options** → chọn máy **4-core**.
+Trong terminal Codespace chạy:
+
+```bash
+bash deploy/codespaces-demo.sh
+```
+
+Script build toàn bộ hệ thống, cấu hình domain, tạo mật khẩu riêng trong `.env.codespaces`,
+và nạp dữ liệu mẫu. Mở tab **Ports**, cổng **8081** → **Port Visibility → Public** rồi sao chép link.
+Chỉ dùng dữ liệu demo. Dừng Codespace khi xong để tiết kiệm hạn mức miễn phí.
+Hướng dẫn và xử lý lỗi: [docs/DEPLOY_CODESPACES.md](docs/DEPLOY_CODESPACES.md).
+
 ## Chạy bằng Docker (khuyến nghị)
 
 Yêu cầu Docker Desktop.
