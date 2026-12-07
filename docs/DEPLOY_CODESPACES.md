@@ -23,12 +23,14 @@ Nếu nhánh chưa có upstream, dùng `git push -u origin <ten-nhanh-hien-tai>`
 
 1. Mở repo trên GitHub → **Code → Codespaces → ⋯ → New with options**.
 2. Chọn nhánh đã có cấu hình mới; chọn máy **4-core / 16 GB RAM** nếu được cung cấp.
-3. Tạo Codespace và chờ terminal dùng được. Nếu Codespace đã tồn tại, chọn **Codespaces: Rebuild Container** để cài Docker feature.
+3. Tạo Codespace và chờ build ứng dụng tự chạy trong bước post-create. Cấu hình có Docker và SSH server để quản lý từ GitHub CLI. Nếu Codespace đã tồn tại từ cấu hình cũ, cần rebuild container hoặc tạo môi trường mới.
 
 Cấu hình repo yêu cầu 4 CPU, 16 GB RAM và 32 GB ổ đĩa. Nếu tài khoản không cung cấp máy phù hợp,
 kiểm tra quyền và hạn mức trong Codespaces trước khi demo.
 
 ## 3. Khởi động — một lệnh
+
+Codespace mới tự chạy lệnh này sau khi tạo container. Dùng lại khi cần build lại hoặc thử lại sau khi sửa lỗi:
 
 ```bash
 bash deploy/codespaces-demo.sh
