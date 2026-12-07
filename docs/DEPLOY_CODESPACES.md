@@ -62,6 +62,8 @@ Giữ protocol của cổng là **HTTP** vì Nginx bên trong chạy HTTP; link 
 Không chia sẻ mật khẩu admin lên slide công khai. Chỉ dùng dữ liệu demo; tắt đăng ký tự do và OTP trong cấu hình này.
 Backend, SQL Server và AI không publish cổng ra Codespace; chỉ forward 8081.
 Origin WebSocket được script tính chính xác từ tên Codespace, không phải nhập lại URL.
+Danh sách CORS chỉ cho phép domain demo và `http://localhost:8081`, là Origin mà proxy
+GitHub chuyển vào khi truy cập domain đó. Không dùng wildcard hoặc tắt kiểm tra CORS.
 
 Mật khẩu demo chỉ áp dụng khi tạo tài khoản lần đầu. Sửa file env không đổi mật khẩu tài khoản đã tồn tại.
 Không xóa file `.env.codespaces` khi còn database; giữ cả thông tin xác thực và dữ liệu.
