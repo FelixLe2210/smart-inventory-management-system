@@ -45,10 +45,17 @@ ENV/
 .env.*
 *.log
 .postman/
+.review/
+.demo-backups/
 
 # AI data 
 data/raw/
 data/processed/
-__pycache__/
 models/*.json
 data/*.csv
+
+# Local exports and generated reports
+output/
+.coverage
+htmlcov/
+.ruff_cache/

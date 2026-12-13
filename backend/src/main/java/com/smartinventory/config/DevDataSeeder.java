@@ -6,6 +6,7 @@ import com.smartinventory.repository.RoleRepository;
 import com.smartinventory.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -34,6 +35,16 @@ public class DevDataSeeder implements CommandLineRunner {
     private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
 
+    // Demo công khai dùng mật khẩu riêng; local vẫn giữ các giá trị mặc định.
+    @Value("${app.demo.admin-password:Admin@123}")
+    private String adminPassword;
+
+    @Value("${app.demo.manager-password:Tester@123}")
+    private String managerPassword;
+
+    @Value("${app.demo.staff-password:Staff@123}")
+    private String staffPassword;
+
     public DevDataSeeder(UserRepository userRepository,
                           RoleRepository roleRepository,
                           PasswordEncoder passwordEncoder) {
@@ -44,9 +55,9 @@ public class DevDataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        seedUserIfNotExists("admin", "admin@smartinventory.vn", "Admin@123", "ADMIN");
-        seedUserIfNotExists("tester", "tester@smartinventory.vn", "Tester@123", "MANAGER");
-        seedUserIfNotExists("staff", "staff@smartinventory.vn", "Staff@123", "STAFF");
+        seedUserIfNotExists("admin", "admin@smartinventory.vn", adminPassword, "ADMIN");
+        seedUserIfNotExists("tester", "tester@smartinventory.vn", managerPassword, "MANAGER");
+        seedUserIfNotExists("staff", "staff@smartinventory.vn", staffPassword, "STAFF");
     }
 
     private void seedUserIfNotExists(String username, String email, String rawPassword, String roleName) {

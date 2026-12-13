@@ -66,7 +66,7 @@ pytest
 cd ai-service
 pip install -r requirements.txt
 python run_data_prep.py                 # chạy các bước 1 đến 7 với dữ liệu mô phỏng
-python -m unittest discover -s tests -v # kiểm thử toàn bộ pipeline
+python -m pytest -q                   # kiểm thử toàn bộ AI service và pipeline
 ```
 
 Chạy từng bước: `python -m data_prep.s05_calendar_features` (cần chạy từ thư mục `ai-service`).
