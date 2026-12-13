@@ -54,3 +54,5 @@ jobs:
         run: |
           pip install -r requirements.txt
           python -m pytest -q
+      - name: Test deployment tools
+        run: python -m unittest discover -s deploy/tests -v
